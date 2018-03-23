@@ -6,5 +6,18 @@ This page describes how to test the nsq-spark-receiver on a local machine that h
 * Grab a copy of test_config.hocon 
 * Move both of these files to your testing directory 
 = NSQ = 
+You're going to need a lot of terminals for this to work (because NSQ is like that). Note that this part of the documentation basically follows the NSQ Quickstart guide with a few minor modifications (i.e. to match topic names)
+* Open up a terminal and run:
+ $ ./nsqlookupd 
+* Open up a terminal and run:
+ $ ./nsqd --lookupd-tcp-address=127.0.0.1:4160
+* Open up a terminal and run:
+ $ ./nsqadmin --lookupd-http-address=127.0.0.1:4161
+* Open up a terminal and run: (creates the topic)
+ $ curl -d 'hello world 1' 'http://127.0.0.1:4151/pub?topic=nsq-spark-in'
+* Open up a terminal and run:
+ $ ./nsq_to_file --topic=nsq-spark-in --output-dir=/tmp/spark --lookupd-http-address=127.0.0.1:4161
+
+NSQ is primed and ready!
 = Spark = 
 = Verify = 
