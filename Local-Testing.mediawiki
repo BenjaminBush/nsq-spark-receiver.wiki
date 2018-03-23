@@ -1,5 +1,4 @@
-This page describes how to test the nsq-spark-receiver on a local machine that has both Spark and NSQ installed. Note that the spark installation should match those in the build specifications (2.2.0). We are using Golan 1.9.4 for this demo
-
+This page describes how to test the nsq-spark-receiver on a local machine that has both Spark and NSQ installed. Note that the spark installation should match those in the build specifications (2.2.0). We are using Golan 1.9.4 for this demo. We are going to execute a very basic network WordCount program in which we publish data to NSQ using curl, and NSQ will send this to our nsq-spark-receiver, which servers as a NSQConsumer implemented as a custom spark streaming receiver. 
 
 = Configuration = 
 * Grab a copy of nsq-spark-receiver-0.1.0.jar 
@@ -20,4 +19,19 @@ You're going to need a lot of terminals for this to work (because NSQ is like th
 
 NSQ is primed and ready!
 = Spark = 
+(I think) this should work with just a copy of the jar and the test_config.hocon file since I packaged the JAR as a BFJ (big fat jar). 
+
+ $ cd ~/test_directory
+ $ $SPARK_HOME/bin/spark-submit --master local[2] --class com.ben.streaming.spark.WordCountJob  nsq-spark-receiver-0.1.0.jar --config ../../test_config.hocon
+
+Spark is ready to receive messages!
 = Verify = 
+Go ahead and run a few curl commands:
+curl -d 'hello world 3' http://127.0.0.1:4151/pub?topic=nsq-spark-in'
+ $ curl -d 'hello world 13' 'http://127.0.0.1:4151/pub?topic=nsq-spark-in'
+ $ curl -d 'hello world!' 'http://127.0.0.1:4151/pub?topic=nsq-spark-in'
+ $ curl -d 'hello world 52' 'http://127.0.0.1:4151/pub?topic=nsq-spark-in'
+
+You should see a wordcount output in the spark terminal for each of these curl commands.
+
+You should also see an output file: /tmp/spark-output which holds the same wordcounts as those printed in the console. 
