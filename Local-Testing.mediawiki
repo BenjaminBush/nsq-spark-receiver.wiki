@@ -1,0 +1,10 @@
+This page describes how to test the nsq-spark-receiver on a local machine that has both Spark and NSQ installed. Note that the spark installation should match those in the build specifications (2.2.0). We are using Golan 1.9.4 for this demo
+
+
+= Configuration = 
+* Grab a copy of nsq-spark-receiver-0.1.0.jar 
+* Grab a copy of test_config.hocon 
+* Move both of these files to your testing directory 
+= NSQ = 
+= Spark = 
+= Verify = 
