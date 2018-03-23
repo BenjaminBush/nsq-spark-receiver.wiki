@@ -27,7 +27,7 @@ NSQ is primed and ready!
 Spark is ready to receive messages!
 = Verify = 
 Go ahead and run a few curl commands:
-curl -d 'hello world 3' http://127.0.0.1:4151/pub?topic=nsq-spark-in'
+ $ curl -d 'hello world 3' http://127.0.0.1:4151/pub?topic=nsq-spark-in'
  $ curl -d 'hello world 13' 'http://127.0.0.1:4151/pub?topic=nsq-spark-in'
  $ curl -d 'hello world!' 'http://127.0.0.1:4151/pub?topic=nsq-spark-in'
  $ curl -d 'hello world 52' 'http://127.0.0.1:4151/pub?topic=nsq-spark-in'
