@@ -22,7 +22,8 @@ NSQ is primed and ready!
 (I think) this should work with just a copy of the jar and the test_config.hocon file since I packaged the JAR as a BFJ (big fat jar). 
 
  $ cd ~/test_directory
- $ $SPARK_HOME/bin/spark-submit --master local[2] --class com.ben.streaming.spark.WordCountJob  nsq-spark-receiver-0.1.0.jar --config ../../test_config.hocon
+ $ $SPARK_HOME/bin/spark-submit --master local[2] --class com.ben.streaming.spark.TrafficLSTMJob  nsq-spark-receiver-assembly-1.0.3.jar --config ../../test_config.hocon
+
 
 Spark is ready to receive messages!
 = Verify = 
